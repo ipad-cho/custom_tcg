@@ -25,7 +25,13 @@ class DeckBuilder {
      */
     async loadCharacterImages() {
         try {
-            // Fetch directory listing from server
+            // Use pre-generated image list for GitHub Pages compatibility
+            if (typeof CHARACTER_IMAGE_FILES !== 'undefined' && CHARACTER_IMAGE_FILES.length > 0) {
+                const images = CHARACTER_IMAGE_FILES.map(filename => CHARACTER_IMAGES_PATH + filename);
+                return images;
+            }
+            
+            // Fallback for development: try directory listing
             const response = await fetch(CHARACTER_IMAGES_PATH);
             const html = await response.text();
             

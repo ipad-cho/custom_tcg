@@ -76,6 +76,13 @@ class Helper {
      */
     static async loadCharacterImages() {
         try {
+            // Use pre-generated image list for GitHub Pages compatibility
+            if (typeof CHARACTER_IMAGE_FILES !== 'undefined' && CHARACTER_IMAGE_FILES.length > 0) {
+                const images = CHARACTER_IMAGE_FILES.map(filename => CHARACTER_IMAGES_PATH + filename);
+                return images;
+            }
+            
+            // Fallback for development: try directory listing
             const response = await fetch(CHARACTER_IMAGES_PATH);
             const html = await response.text();
             
@@ -106,15 +113,22 @@ class Helper {
      * Get random character image
      */
     static async getRandomCharacterImage() {
-        // Fetch available character images
+        // Use pre-generated image list for GitHub Pages compatibility
         try {
-            const response = await fetch(CHARACTER_IMAGES_PATH);
-            const html = await response.text();
-            const imageRegex = /ComfyUI_\d+_\.png/g;
-            const images = html.match(imageRegex) || [];
+            let images = [];
+            
+            if (typeof CHARACTER_IMAGE_FILES !== 'undefined' && CHARACTER_IMAGE_FILES.length > 0) {
+                images = CHARACTER_IMAGE_FILES;
+            } else {
+                // Fallback for development: try directory listing
+                const response = await fetch(CHARACTER_IMAGES_PATH);
+                const html = await response.text();
+                const imageRegex = /ComfyUI_\d+_\.png/g;
+                images = html.match(imageRegex) || [];
+            }
             
             if (images.length === 0) {
-                return 'placeholder.png';
+                return null;
             }
             
             const randomImage = this.getRandomElement(images);
