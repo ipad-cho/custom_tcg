@@ -20,6 +20,13 @@ class GameBoard {
     }
 
     /**
+     * Check if device is touch device
+     */
+    isTouchDevice() {
+        return !!(window.ontouchstart !== undefined || navigator.maxTouchPoints > 0 || navigator.msMaxTouchPoints > 0);
+    }
+
+    /**
      * Render game board
      */
     render() {
@@ -195,11 +202,15 @@ class GameBoard {
                 
                 if (isCurrentPlayer) {
                     cardEl.addEventListener('mouseover', (e) => {
-                        CardDisplay.showCardTooltip(e, card);
+                        if (!this.isTouchDevice()) {
+                            CardDisplay.showCardTooltip(e, card);
+                        }
                     });
                     
                     cardEl.addEventListener('mouseleave', () => {
-                        CardDisplay.hideCardTooltip();
+                        if (!this.isTouchDevice()) {
+                            CardDisplay.hideCardTooltip();
+                        }
                     });
                     
                     cardEl.addEventListener('click', () => {
@@ -251,11 +262,15 @@ class GameBoard {
             
             // Hover tooltip
             cardEl.addEventListener('mouseover', (e) => {
-                CardDisplay.showCardTooltip(e, card);
+                if (!this.isTouchDevice()) {
+                    CardDisplay.showCardTooltip(e, card);
+                }
             });
             
             cardEl.addEventListener('mouseleave', () => {
-                CardDisplay.hideCardTooltip();
+                if (!this.isTouchDevice()) {
+                    CardDisplay.hideCardTooltip();
+                }
             });
             
             container.appendChild(cardEl);

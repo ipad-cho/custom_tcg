@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TCG - トレーディングカードゲーム</title>
     <link rel="stylesheet" href="styles/main.css">
+    <script>
+        // Set base path for GitHub Pages subdirectory support
+        window.BASE_PATH = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+            ? '.' 
+            : '/custom_tcg';
+    </script>
 </head>
 <body>
     <div id="app"></div>

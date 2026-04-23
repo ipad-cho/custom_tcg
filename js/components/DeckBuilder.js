@@ -26,7 +26,7 @@ class DeckBuilder {
     async loadCharacterImages() {
         try {
             // Fetch directory listing from server
-            const response = await fetch('./characters/');
+            const response = await fetch(CHARACTER_IMAGES_PATH);
             const html = await response.text();
             
             // Parse HTML to extract all PNG files
@@ -38,7 +38,7 @@ class DeckBuilder {
             links.forEach(link => {
                 const href = link.getAttribute('href');
                 if (href && href.endsWith('.png') && !href.includes('/')) {
-                    images.push(`./characters/${href}`);
+                    images.push(CHARACTER_IMAGES_PATH + href);
                 }
             });
             

@@ -164,6 +164,37 @@ class GameEngine {
                             targetPlayer.drawCard();
                         }
                         break;
+                    case 'MILL_DECK':
+                        targetPlayer.gameDeck.millDeck(x);
+                        break;
+                    case 'DISCARD_SELECT':
+                    case 'DISCARD_RANDOM':
+                        targetPlayer.gameDeck.discardRandomFromHand(x);
+                        break;
+                    case 'RETURN_TO_DECK_SELECT':
+                    case 'RETURN_TO_DECK_RANDOM':
+                        targetPlayer.gameDeck.returnRandomToDeckFromHand(x);
+                        break;
+                    case 'FIELD_TO_DISCARD_SELECT':
+                    case 'FIELD_TO_DISCARD_RANDOM':
+                        targetPlayer.gameDeck.discardRandomFromField(x);
+                        break;
+                    case 'FIELD_TO_HAND_SELECT':
+                    case 'FIELD_TO_HAND_RANDOM':
+                        targetPlayer.gameDeck.returnRandomToHandFromField(x);
+                        break;
+                    case 'FIELD_TO_DECK_SELECT':
+                    case 'FIELD_TO_DECK_RANDOM':
+                        targetPlayer.gameDeck.returnRandomToDeckFromField(x);
+                        break;
+                    case 'GRAVEYARD_TO_HAND_SELECT':
+                    case 'GRAVEYARD_TO_HAND_RANDOM':
+                        targetPlayer.gameDeck.returnRandomToHandFromGraveyard(x);
+                        break;
+                    case 'GRAVEYARD_TO_DECK_SELECT':
+                    case 'GRAVEYARD_TO_DECK_RANDOM':
+                        targetPlayer.gameDeck.returnRandomToDeckFromGraveyard(x);
+                        break;
                     case 'MANA_RESTORE':
                         targetPlayer.restoreMana(x);
                         break;

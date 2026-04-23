@@ -76,7 +76,7 @@ class Helper {
      */
     static async loadCharacterImages() {
         try {
-            const response = await fetch('./characters/');
+            const response = await fetch(CHARACTER_IMAGES_PATH);
             const html = await response.text();
             
             // Parse HTML to extract all PNG files
@@ -108,7 +108,7 @@ class Helper {
     static async getRandomCharacterImage() {
         // Fetch available character images
         try {
-            const response = await fetch('./characters/');
+            const response = await fetch(CHARACTER_IMAGES_PATH);
             const html = await response.text();
             const imageRegex = /ComfyUI_\d+_\.png/g;
             const images = html.match(imageRegex) || [];
@@ -118,7 +118,7 @@ class Helper {
             }
             
             const randomImage = this.getRandomElement(images);
-            return `./characters/${randomImage}`;
+            return CHARACTER_IMAGES_PATH + randomImage;
         } catch (error) {
             console.error('Error fetching character images:', error);
             return null;
@@ -256,7 +256,7 @@ class Helper {
             for (let i = 0; i < costDistribution[cost]; i++) {
                 // Pick a random image for this card
                 const randomImageName = this.getRandomElement(characterImages);
-                const cardImage = randomImageName ? './characters/' + randomImageName : null;
+                const cardImage = randomImageName ? CHARACTER_IMAGES_PATH + randomImageName : null;
                 console.log('CPU card image:', cardImage);
                 
                 // Generate card with appropriate cost

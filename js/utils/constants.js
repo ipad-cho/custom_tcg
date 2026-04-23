@@ -40,5 +40,11 @@ const GAME_CONSTANTS = {
     }
 };
 
+// Dynamic base path for GitHub Pages support
+// Detects if running on GitHub Pages subdirectory and adjusts paths accordingly
+const BASE_PATH = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+    ? '.' 
+    : '/custom_tcg';
+
 // Character images directory (for reference)
-const CHARACTER_IMAGES_PATH = './characters/';
+const CHARACTER_IMAGES_PATH = BASE_PATH + '/characters/';

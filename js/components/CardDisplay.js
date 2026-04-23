@@ -118,12 +118,36 @@ class CardDisplay {
         
         document.body.appendChild(tooltip);
         
-        // Position tooltip
+        // Position tooltip with viewport boundary checking
         const rect = event.currentTarget.getBoundingClientRect();
-        tooltip.style.position = 'fixed';
-        tooltip.style.left = (rect.right + 10) + 'px';
-        tooltip.style.top = rect.top + 'px';
-        tooltip.style.maxWidth = '300px';
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        
+        // Calculate tooltip dimensions (approximate)
+        const tooltipWidth = 320;
+        const tooltipHeight = 300;
+        
+        // Try to position to the right of the card
+        let left = rect.right + 10;
+        let top = rect.top;
+        
+        // Check if tooltip goes off-screen to the right
+        if (left + tooltipWidth > viewportWidth) {
+            left = Math.max(10, rect.left - tooltipWidth - 10);
+        }
+        
+        // Check if tooltip goes off-screen to the bottom
+        if (top + tooltipHeight > viewportHeight) {
+            top = Math.max(10, viewportHeight - tooltipHeight - 10);
+        }
+        
+        // Clamp to screen boundaries
+        left = Math.min(left, viewportWidth - tooltipWidth - 10);
+        top = Math.max(10, top);
+        
+        tooltip.style.left = left + 'px';
+        tooltip.style.top = top + 'px';
+        tooltip.style.maxWidth = '320px';
     }
 
     /**
